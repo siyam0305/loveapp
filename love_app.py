@@ -1,7 +1,6 @@
 import streamlit as st
 from datetime import date
 import random
-import os
 import time
 
 # 💞 Customize
@@ -9,23 +8,19 @@ start_date = date(2023, 2, 19)
 today = date.today()
 days_together = (today - start_date).days
 
-# 🌸 Absolute path for icon
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ICON_PATH = os.path.join(BASE_DIR, "icon.png")
-
-# Page setup with icon
+# 🌸 Set page title and online icon (must be public URL from GitHub)
 st.set_page_config(
     page_title="Siyam ❤️ Mabiya",
-    page_icon=ICON_PATH,
+    page_icon="https://raw.githubusercontent.com/YourUsername/love_app/main/icon.png",
     layout="centered",
 )
 
-# Custom CSS for pink background and button style
+# 🎨 Full-page pink background & button style
 st.markdown(
     """
     <style>
-    body {
-        background-color: #ffe6f0;
+    html, body, [class*="stApp"], .main {
+        background-color: #ffe6f0 !important;
     }
     .stButton>button {
         background-color: #ffb6c1;
@@ -76,4 +71,4 @@ while True:
             heart['emoji'] = random.choice(heart_emojis)
 
     heart_placeholder.markdown(f"<div style='position: relative; height: 400px;'>{hearts_html}</div>", unsafe_allow_html=True)
-    time.sleep(0.05)  # speed of animation
+    time.sleep(0.05)
